@@ -10,12 +10,15 @@ public class car : MonoBehaviour
     [SerializeField] float regularSpeed=5f;
      [SerializeField] float movespeed=5f;
      bool isAlive=true;
+     int hitCount=0;
+     delivery mydelivery;
     Rigidbody2D myRigidbody;
     BoxCollider2D  myBoxCollider;
         void Start()
     { 
         myRigidbody=GetComponent<Rigidbody2D>();
         myBoxCollider=GetComponent<BoxCollider2D>();
+        mydelivery=GetComponent<delivery>();
         
     }
 
@@ -23,7 +26,7 @@ public class car : MonoBehaviour
     void Update()
     {
         Move();
-        Die();
+        
         
         
         
@@ -65,15 +68,23 @@ if (Keyboard.current.leftArrowKey.isPressed)
 
         
     }
-    void Die()
+    void OnCollisionEnter2D(Collision2D collision) { int barrierLayer = LayerMask.GetMask("Barriers", "police");
+if (isAlive && (barrierLayer & (1 << collision.gameObject.layer)) != 0)
+{
+    hitCount++;
+
+    mydelivery.reducescore(50);
+
+    if (hitCount >= 3)
     {
-        if ( isAlive && myBoxCollider.IsTouchingLayers(LayerMask.GetMask("Barriers", "police")))
-        {
-            isAlive=false;
-            Destroy(gameObject);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
-        
+        isAlive = false;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+}
+}
+    
+        
+   
 
 }
