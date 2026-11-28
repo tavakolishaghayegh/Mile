@@ -14,11 +14,15 @@ public class car : MonoBehaviour
      delivery mydelivery;
     Rigidbody2D myRigidbody;
     BoxCollider2D  myBoxCollider;
+    Health myHealth;
         void Start()
     { 
         myRigidbody=GetComponent<Rigidbody2D>();
         myBoxCollider=GetComponent<BoxCollider2D>();
         mydelivery=GetComponent<delivery>();
+        myHealth=GetComponent<Health>();
+        myHealth = FindAnyObjectByType<Health>();
+        myHealth.UpdateHearts(3);
         
     }
 
@@ -74,6 +78,7 @@ if (isAlive && (barrierLayer & (1 << collision.gameObject.layer)) != 0)
     hitCount++;
 
     mydelivery.reducescore(50);
+    myHealth.UpdateHearts(3-hitCount);
 
     if (hitCount >= 3)
     {
