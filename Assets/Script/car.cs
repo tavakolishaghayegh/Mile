@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using  System.Collections;
 
 public class car : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class car : MonoBehaviour
     Rigidbody2D myRigidbody;
     BoxCollider2D  myBoxCollider;
     Health myHealth;
+    ParticleSystem carfire;
         void Start()
     { 
         myRigidbody=GetComponent<Rigidbody2D>();
@@ -23,6 +25,7 @@ public class car : MonoBehaviour
         myHealth=GetComponent<Health>();
         myHealth = FindAnyObjectByType<Health>();
         myHealth.UpdateHearts(3);
+        carfire=GetComponentInChildren<ParticleSystem>();
         
     }
 
@@ -83,11 +86,19 @@ if (isAlive && (barrierLayer & (1 << collision.gameObject.layer)) != 0)
     if (hitCount >= 3)
     {
         isAlive = false;
+        carfire.Play();
+        StartCoroutine(DestroyCar());
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+       
     }
 }
 }
+ IEnumerator DestroyCar()
+    {
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+       
+    }
     
         
    
