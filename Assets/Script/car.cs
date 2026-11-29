@@ -17,6 +17,7 @@ public class car : MonoBehaviour
     BoxCollider2D  myBoxCollider;
     Health myHealth;
     ParticleSystem carfire;
+    AudioSource ExplosionSound;
         void Start()
     { 
         myRigidbody=GetComponent<Rigidbody2D>();
@@ -26,6 +27,7 @@ public class car : MonoBehaviour
         myHealth = FindAnyObjectByType<Health>();
         myHealth.UpdateHearts(3);
         carfire=GetComponentInChildren<ParticleSystem>();
+        ExplosionSound=GetComponent<AudioSource>();
         
     }
 
@@ -88,6 +90,7 @@ if (isAlive && (barrierLayer & (1 << collision.gameObject.layer)) != 0)
         isAlive = false;
         carfire.Play();
         StartCoroutine(DestroyCar());
+        ExplosionSound.Play();
 
        
     }
